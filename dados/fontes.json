@@ -1,0 +1,11 @@
+{
+  "porta": 51515,
+  "escuta": true,
+  "fontes": [
+    {
+      "produto": "BKP Transfer",
+      "pasta": "C:\\Bom Futuro Energia\\BKP Transfer\\Upload",
+      "comando": 0
+    }
+  ]
+}

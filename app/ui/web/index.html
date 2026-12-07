@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sources Uploads</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="selo">SU</span>
+      <div>
+        <strong id="titulo-app">Sources Uploads</strong>
+        <small id="subtitulo">Bom Futuro Energia · Automação</small>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="tema">
+      <button type="button" class="icone" data-tema-btn="claro" title="Trocar Tema" aria-label="Trocar Tema">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg>
+      </button>
+      <button type="button" class="icone" data-tema-btn="escuro" title="Trocar Tema" aria-label="Trocar Tema">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A7.5 7.5 0 0 1 9.5 4 6.2 6.2 0 1 0 20 14.5z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="tela-caminhos" class="tela">
+      <p class="nota">Na pasta, publique o arquivo Nome-vX.Y.Z-Setup.exe. A versão maior é a enviada.</p>
+      <article class="cartao">
+        <div class="linha">
+          <label>Produto<input id="cam-produto"></label>
+          <label class="cresce">Pasta<input id="cam-pasta"></label>
+        </div>
+      </article>
+      <div class="linha">
+        <button type="button" class="primario" id="cam-adicionar">Adicionar</button>
+        <button type="button" id="cam-salvar">Salvar</button>
+        <button type="button" id="cam-remover">Remover</button>
+        <button type="button" id="cam-procurar">Procurar</button>
+      </div>
+      <div class="grade" id="grade-caminhos"></div>
+      <div class="grade" id="grade-arquivos"></div>
+    </section>
+
+    <section id="tela-servidores" class="tela oculta">
+      <p class="nota">Quem pede atualização entra aqui, se o endereço ainda não existir. Cada coluna é um software de Produtos, em ordem alfabética. O check marca o servidor. O check do título marca a coluna inteira. Com várias linhas selecionadas, o check vale para todas elas. Forçar atualização envia cada software só aos servidores marcados.</p>
+      <article class="cartao">
+        <div class="linha">
+          <label class="cresce">Nome<input id="srv-nome"></label>
+          <label class="cresce">IP ou hostname<input id="srv-endereco"></label>
+        </div>
+      </article>
+      <div class="linha">
+        <button type="button" class="primario" id="srv-adicionar">Adicionar</button>
+        <button type="button" id="srv-salvar">Salvar</button>
+        <button type="button" id="srv-remover">Remover</button>
+        <button type="button" id="srv-importar">Importar</button>
+        <button type="button" id="srv-exportar">Exportar</button>
+      </div>
+      <div class="linha">
+        <button type="button" class="primario" id="srv-forcar">Forçar atualização</button>
+      </div>
+      <div class="grade" id="grade-servidores"></div>
+      <input id="srv-arquivo" type="file" accept=".json,application/json" class="oculta">
+    </section>
+
+    <section id="tela-escuta" class="tela oculta rolavel">
+      <article class="cartao">
+        <h2>Escuta</h2>
+        <p id="esc-detalhe" class="nota"></p>
+      </article>
+      <div class="linha">
+        <button type="button" class="primario" id="esc-ligar">Iniciar escuta</button>
+        <button type="button" id="esc-parar">Parar escuta</button>
+      </div>
+      <article class="cartao">
+        <p class="nota">Produto do comando</p>
+        <p id="esc-produto"></p>
+        <p class="nota">O comando sai para a porta 51551, um por vez, só dos servidores marcados com este produto na tela Servidores.</p>
+        <div class="linha">
+          <button type="button" class="primario" id="esc-disparar">Forçar atualização</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="tela-logs" class="tela oculta">
+      <h2>Log</h2>
+      <textarea id="log-texto" class="log cheio" readonly></textarea>
+    </section>
+
+    <section id="tela-versoes" class="tela oculta rolavel">
+      <article class="cartao linha">
+        <strong id="ver-atual"></strong>
+        <label class="interruptor"><input type="checkbox" id="ver-silencio" checked> Instalar em silêncio</label>
+        <button type="button" class="primario" id="ver-buscar">Buscar atualização</button>
+      </article>
+      <div id="ver-lista"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="status-dot" class="ponto"></span>
+    <span id="status-texto">Escuta desabilitada</span>
+    <span id="versao"></span>
+  </footer>
+
+  <div id="modal" class="modal oculta">
+    <div class="caixa" role="dialog">
+      <h2 id="modal-titulo"></h2>
+      <p id="modal-texto"></p>
+      <div class="linha fim">
+        <button type="button" id="modal-cancelar">Cancelar</button>
+        <button type="button" class="primario" id="modal-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="download" class="modal oculta">
+    <div class="caixa download" role="dialog" aria-labelledby="dl-titulo">
+      <h2 id="dl-titulo">Atualização</h2>
+      <p id="dl-linha"></p>
+      <p id="dl-volume"></p>
+      <progress id="dl-barra" max="1" value="0"></progress>
+      <div class="dl-rodape">
+        <span id="dl-tempo"></span>
+        <span id="dl-vel"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
